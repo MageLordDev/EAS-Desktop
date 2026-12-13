@@ -34,7 +34,18 @@ java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.web,javafx.m
   -cp out com.enderarcane.studio.EASDesktopApp
 ```
 
-## GitHub Actions ile Windows EXE
+## İndirme (Windows v0.1.0)
+
+Hazır derlenmiş dosyalar `dist/v0.1.0/` klasöründe:
+
+| Dosya | Açıklama | Boyut |
+|-------|----------|-------|
+| [EnderArcaneStudio-0.1.0.msi](dist/v0.1.0/EnderArcaneStudio-0.1.0.msi) | Windows kurulum sihirbazı (önerilen) | ~31 MB |
+| [EnderArcaneStudio-0.1.0-windows-appimage.zip](dist/v0.1.0/EnderArcaneStudio-0.1.0-windows-appimage.zip) | Taşınabilir app-image (zip’i açıp `EnderArcaneStudio.exe` çalıştır) | ~30 MB |
+
+**Kurulum önerisi:** MSI’yı çalıştırın. Alternatif olarak zip’i herhangi bir yere çıkarıp `EnderArcaneStudio.exe` dosyasını çalıştırabilirsiniz (Java gerekmez, runtime gömülü).
+
+## GitHub Actions ile yeniden derleme
 
 `.github/workflows/build-windows.yml` workflow’u:
 

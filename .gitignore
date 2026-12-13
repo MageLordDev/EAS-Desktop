@@ -1,7 +1,7 @@
 out/
-dist/
 *.class
 *.jar
+!dist/**/*.jar
 .idea/
 *.iml
 .DS_Store

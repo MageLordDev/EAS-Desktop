@@ -34,16 +34,18 @@ java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.web,javafx.m
   -cp out com.enderarcane.studio.EASDesktopApp
 ```
 
-## İndirme (Windows v0.1.0)
+## İndirme (Windows)
 
-Hazır derlenmiş dosyalar `dist/v0.1.0/` klasöründe:
+**Güncel: v0.1.1** (siyah ekran düzeltmesi + hata yakalama)
 
-| Dosya | Açıklama | Boyut |
-|-------|----------|-------|
-| [EnderArcaneStudio-0.1.0.msi](dist/v0.1.0/EnderArcaneStudio-0.1.0.msi) | Windows kurulum sihirbazı (önerilen) | ~31 MB |
-| [EnderArcaneStudio-0.1.0-windows-appimage.zip](dist/v0.1.0/EnderArcaneStudio-0.1.0-windows-appimage.zip) | Taşınabilir app-image (zip’i açıp `EnderArcaneStudio.exe` çalıştır) | ~30 MB |
+| Dosya | Açıklama |
+|-------|----------|
+| [EnderArcaneStudio-0.1.1.msi](dist/v0.1.1/EnderArcaneStudio-0.1.1.msi) | Windows kurulum sihirbazı (önerilen) |
+| [EnderArcaneStudio-0.1.1-windows-appimage.zip](dist/v0.1.1/EnderArcaneStudio-0.1.1-windows-appimage.zip) | Taşınabilir (zip aç → EnderArcaneStudio.exe) |
 
-**Kurulum önerisi:** MSI’yı çalıştırın. Alternatif olarak zip’i herhangi bir yere çıkarıp `EnderArcaneStudio.exe` dosyasını çalıştırabilirsiniz (Java gerekmez, runtime gömülü).
+Eski v0.1.0 dosyaları `dist/v0.1.0/` altında duruyor.
+
+**Not:** Çalıştırınca siyah bir konsol penceresi de açılır (hata logları için). Normaldir.
 
 ## GitHub Actions ile yeniden derleme
 

@@ -1,0 +1,74 @@
+/* EnderArcane Studio Desktop – Black / Red / White */
+
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", "Arial", sans-serif;
+    -fx-base: #1a1a1a;
+    -fx-background: #0d0d0d;
+    -fx-control-inner-background: #1a1a1a;
+    -fx-accent: #e10600;
+    -fx-focus-color: #e10600;
+    -fx-faint-focus-color: transparent;
+    -fx-text-base-color: #f0f0f0;
+}
+
+.menu-button, .menu-item {
+    -fx-background-color: #1a1a1a;
+    -fx-text-fill: #f0f0f0;
+}
+
+.menu-item:hover, .menu-item:focused {
+    -fx-background-color: #e10600;
+}
+
+.context-menu {
+    -fx-background-color: #1a1a1a;
+    -fx-border-color: #e10600;
+}
+
+.label {
+    -fx-text-fill: #f0f0f0;
+}
+
+.button {
+    -fx-background-color: #2a2a2a;
+    -fx-text-fill: #f0f0f0;
+    -fx-background-radius: 6;
+}
+
+.button:hover {
+    -fx-background-color: #e10600;
+}
+
+.slider .track {
+    -fx-background-color: #333;
+}
+
+.slider .thumb {
+    -fx-background-color: #e10600;
+}
+
+.dialog-pane {
+    -fx-background-color: #1a1a1a;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #0d0d0d;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: #f0f0f0;
+}
+
+.list-view {
+    -fx-background-color: #1a1a1a;
+    -fx-control-inner-background: #1a1a1a;
+}
+
+.list-cell {
+    -fx-background-color: #1a1a1a;
+    -fx-text-fill: #f0f0f0;
+}
+
+.list-cell:selected {
+    -fx-background-color: #e10600;
+}

@@ -1,0 +1,104 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - '.github/workflows/build-windows.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Download JavaFX SDK (Windows)
+        shell: pwsh
+        run: |
+          $url = "https://download2.gluonhq.com/openjfx/21.0.5/openjfx-21.0.5_windows-x64_bin-sdk.zip"
+          Invoke-WebRequest -Uri $url -OutFile javafx.zip
+          Expand-Archive -Path javafx.zip -DestinationPath .
+          Rename-Item -Path "javafx-sdk-21.0.5" -NewName "javafx-sdk"
+          echo "JAVAFX_HOME=$PWD\javafx-sdk" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Compile & JAR
+        shell: pwsh
+        run: |
+          $fx = "$env:JAVAFX_HOME\lib"
+          New-Item -ItemType Directory -Force -Path out/classes
+          New-Item -ItemType Directory -Force -Path out/jar
+          javac --module-path $fx --add-modules javafx.controls,javafx.web,javafx.media,javafx.graphics `
+            -d out/classes `
+            src/main/java/com/enderarcane/studio/EASDesktopApp.java
+          # Copy resources
+          if (Test-Path src/main/resources) {
+            Copy-Item -Recurse -Force src/main/resources/* out/classes/
+          }
+          # Create fat-ish jar (classes + resources)
+          jar --create --file out/jar/eas-desktop.jar -C out/classes .
+          echo "JAR created"
+
+      - name: Create app-image with jpackage
+        shell: pwsh
+        run: |
+          $fx = "$env:JAVAFX_HOME\lib"
+          New-Item -ItemType Directory -Force -Path dist
+          jpackage `
+            --type app-image `
+            --name "EnderArcaneStudio" `
+            --app-version "0.1.0" `
+            --vendor "EnderArcane Studio" `
+            --description "EnderArcane Studio Desktop – black/red/white theme" `
+            --input out/jar `
+            --main-jar eas-desktop.jar `
+            --main-class com.enderarcane.studio.EASDesktopApp `
+            --module-path $fx `
+            --add-modules javafx.controls,javafx.web,javafx.media,javafx.graphics,java.desktop `
+            --java-options "-Dfile.encoding=UTF-8" `
+            --dest dist `
+            --win-console
+
+      - name: Create MSI installer
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $fx = "$env:JAVAFX_HOME\lib"
+          jpackage `
+            --type msi `
+            --name "EnderArcaneStudio" `
+            --app-version "0.1.0" `
+            --vendor "EnderArcane Studio" `
+            --description "EnderArcane Studio Desktop" `
+            --input out/jar `
+            --main-jar eas-desktop.jar `
+            --main-class com.enderarcane.studio.EASDesktopApp `
+            --module-path $fx `
+            --add-modules javafx.controls,javafx.web,javafx.media,javafx.graphics,java.desktop `
+            --java-options "-Dfile.encoding=UTF-8" `
+            --dest dist `
+            --win-menu `
+            --win-shortcut `
+            --win-dir-chooser
+
+      - name: List dist
+        shell: pwsh
+        run: Get-ChildItem -Recurse dist | Select-Object FullName, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnderArcaneStudio-Windows
+          path: dist/
+          retention-days: 14

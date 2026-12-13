@@ -59,33 +59,66 @@ public class EASDesktopApp extends Application {
         stage.setTitle("EnderArcane Studio Desktop " + VERSION);
         stage.initStyle(StageStyle.DECORATED);
 
-        root = new BorderPane();
-        root.setStyle("-fx-background-color: " + BG + ";");
+        try {
+            root = new BorderPane();
+            root.setStyle("-fx-background-color: " + BG + ";");
 
-        // Top bar
-        HBox topBar = buildTopBar();
-        root.setTop(topBar);
+            // Top bar
+            HBox topBar = buildTopBar();
+            root.setTop(topBar);
 
-        // Center: WebView (default home / tools)
-        webView = new WebView();
-        engine = webView.getEngine();
-        engine.setUserAgent(engine.getUserAgent() + " EAS-Desktop/" + VERSION);
-        engine.load(HOME_URL);
-        root.setCenter(webView);
+            // Center: try WebView, fallback to label if it fails
+            try {
+                webView = new WebView();
+                engine = webView.getEngine();
+                engine.setUserAgent(engine.getUserAgent() + " EAS-Desktop/" + VERSION);
+                engine.load(HOME_URL);
+                root.setCenter(webView);
+            } catch (Throwable webEx) {
+                webEx.printStackTrace();
+                Label fallback = new Label("WebView yüklenemedi.\n\nHata: " + webEx.getMessage() +
+                        "\n\nYine de müzik çalar ve menüler çalışır.\nDetay için konsolu kontrol et.");
+                fallback.setStyle("-fx-text-fill: " + TEXT + "; -fx-font-size: 16px; -fx-padding: 40;");
+                fallback.setWrapText(true);
+                root.setCenter(fallback);
+            }
 
-        // Bottom bar
-        VBox bottom = buildBottomBar();
-        root.setBottom(bottom);
+            // Bottom bar
+            VBox bottom = buildBottomBar();
+            root.setBottom(bottom);
 
-        Scene scene = new Scene(root, 1280, 800);
-        scene.getStylesheets().add(getClass().getResource("/css/eas-theme.css").toExternalForm());
-        stage.setScene(scene);
-        stage.setMinWidth(900);
-        stage.setMinHeight(600);
-        stage.show();
+            Scene scene = new Scene(root, 1280, 800);
 
-        // Status
-        statusLabel.setText("Hazır · " + VERSION);
+            // CSS yükle – null kontrolü ile
+            try {
+                var cssUrl = getClass().getResource("/css/eas-theme.css");
+                if (cssUrl != null) {
+                    scene.getStylesheets().add(cssUrl.toExternalForm());
+                } else {
+                    System.err.println("UYARI: /css/eas-theme.css bulunamadı (JAR içinde yok)");
+                }
+            } catch (Exception cssEx) {
+                cssEx.printStackTrace();
+            }
+
+            stage.setScene(scene);
+            stage.setMinWidth(900);
+            stage.setMinHeight(600);
+            stage.show();
+
+            if (statusLabel != null) {
+                statusLabel.setText("Hazır · " + VERSION);
+            }
+        } catch (Throwable t) {
+            t.printStackTrace();
+            // Son çare: basit hata penceresi
+            Label err = new Label("Kritik hata:\n" + t.toString());
+            err.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 30; -fx-background-color: #1a1a1a;");
+            err.setWrapText(true);
+            Scene errScene = new Scene(new StackPane(err), 600, 400);
+            stage.setScene(errScene);
+            stage.show();
+        }
     }
 
     private HBox buildTopBar() {

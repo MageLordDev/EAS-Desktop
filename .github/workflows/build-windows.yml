@@ -67,6 +67,7 @@ jobs:
             --module-path $fx `
             --add-modules javafx.controls,javafx.web,javafx.media,javafx.graphics,java.desktop `
             --java-options "-Dfile.encoding=UTF-8" `
+            --java-options "-Dprism.order=sw" `
             --dest dist `
             --win-console
 
@@ -87,6 +88,7 @@ jobs:
             --module-path $fx `
             --add-modules javafx.controls,javafx.web,javafx.media,javafx.graphics,java.desktop `
             --java-options "-Dfile.encoding=UTF-8" `
+            --java-options "-Dprism.order=sw" `
             --dest dist `
             --win-menu `
             --win-shortcut `
